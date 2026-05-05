@@ -1,0 +1,89 @@
+﻿@page "/settings"
+@using Microsoft.Maui.Storage
+@inject IJSRuntime JSRuntime
+
+<PageTitle>Settings</PageTitle>
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0"><i class="bi bi-gear-fill me-2"></i>Settings</h4>
+                </div>
+                <div class="card-body">
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">App Theme</label>
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" type="checkbox" id="themeSwitch"
+                                   checked="@IsDarkMode"
+                                   @onchange="OnThemeToggled">
+                                <label class="form-check-label" for="themeSwitch">
+                                    @(IsDarkMode ? "Dark Mode Enabled" : "Light Mode Enabled")
+                                </label>
+                            </div>
+                        </div>
+
+                        <hr />
+
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">User Name</label>
+                            <div class="input-group">
+                                <input type="text" class="form-control" @bind="tempName" placeholder="Enter name..." />
+                                <button class="btn btn-success" @onclick="SaveName">Save</button>
+                            </div>
+                        </div>
+
+                        <hr />
+
+                        <div class="bg-body-tertiary p-3 rounded border">
+                            <small class="text-muted d-block">System Information</small>
+                            <span class="fw-bold">Last App Launch:</span>
+                            <p class="mb-0 text-primary">@LastLaunchDate</p>
+                        </div>
+
+                        <div class="mt-4">
+                            <a href="/" class="btn btn-link text-decoration-none p-0">
+                                <i class="bi bi-arrow-left"></i> Back to Home
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+@code {
+    private string? tempName;
+    private bool IsDarkMode;
+    private string LastLaunchDate = "Never";
+
+    protected override void OnInitialized()
+    {
+        tempName = Preferences.Default.Get("UserName", "");
+        IsDarkMode = Preferences.Default.Get("IsDarkMode", false);
+        LastLaunchDate = Preferences.Default.Get("LastLaunch", "First Time!");
+    }
+
+    private async Task OnThemeToggled(ChangeEventArgs e)
+    {
+        IsDarkMode = (bool)e.Value!;
+
+        Preferences.Default.Set("IsDarkMode", IsDarkMode);
+
+        if (Application.Current != null)
+        {
+            Application.Current.UserAppTheme = IsDarkMode ? AppTheme.Dark : AppTheme.Light;
+
+            await JSRuntime.InvokeVoidAsync("setTheme", IsDarkMode);
+        }
+    }
+
+    private void SaveName()
+    {
+        if (!string.IsNullOrWhiteSpace(tempName))
+        {
+            Preferences.Default.Set("UserName", tempName);
+        }
+    }
+}

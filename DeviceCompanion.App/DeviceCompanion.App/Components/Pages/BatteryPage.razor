@@ -1,0 +1,40 @@
+﻿@page "/battery"
+@using Microsoft.Maui.Devices
+
+<style>
+    [data-bs-theme='dark'] .card {
+        background-color: #2b2f33 !important;
+        color: #f8f9fa !important;
+    }
+
+    [data-bs-theme='dark'] .display-4 {
+        color: #0d6efd !important; 
+    }
+
+    [data-bs-theme='dark'] .container-fluid {
+        background-color: transparent !important;
+    }
+</style>
+
+<PageTitle>Battery Status</PageTitle>
+
+<h1>Battery Details</h1>
+
+<div class="card p-3 shadow-sm border-0 @(batteryLevel < 0.2 ? "bg-danger text-white" : "bg-light")">
+    <p><strong>Charge Level:</strong> @(Math.Round(batteryLevel * 100))%</p>
+    <p><strong>State:</strong> @batteryState</p>
+    <p><strong>Power Source:</strong> @powerSource</p>
+</div>
+
+@code {
+    private double batteryLevel;
+    private string batteryState = string.Empty; 
+    private string powerSource = string.Empty; 
+
+    protected override void OnInitialized()
+    {
+        batteryLevel = Battery.Default.ChargeLevel;
+        batteryState = Battery.Default.State.ToString();
+        powerSource = Battery.Default.PowerSource.ToString();
+    }
+}

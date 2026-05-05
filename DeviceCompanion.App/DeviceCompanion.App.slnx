@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="DeviceCompanion.App/DeviceCompanion.App.csproj">
+    <Deploy Solution="Debug|*" />
+  </Project>
+  <Project Path="DeviceCompanion.Business/DeviceCompanion.Business.csproj" Id="4cd26c10-ff5a-4461-9492-96e74113cbd8" />
+  <Project Path="DeviceCompanion.Tests/DeviceCompanion.Tests.csproj" Id="0104250b-fb62-4282-865d-dd29d8beab3d" />
+</Solution>
