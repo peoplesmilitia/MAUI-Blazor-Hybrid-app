@@ -1,33 +1,31 @@
-[![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/banBNc12)
-# SDEV2301 - Module 4 Assignment
+# DeviceCompanion — .NET MAUI Blazor Hybrid App
 
-## Starter Repository
+A cross-platform desktop and mobile application built with .NET MAUI Blazor Hybrid, featuring a decoupled business logic class library, unit tests, and native device API integration via dependency injection.
 
-This repository is the official starter repository for the Module 4 Assignment.
+## Overview
+* **Target Platforms:** Windows Desktop & Android Emulator
+* **Architecture:** .NET MAUI Blazor Hybrid UI backed by a separate business logic class library and unit test project
+* **Native APIs:** `DeviceInfo`, `Battery`, `Preferences`, `Application.UserAppTheme`, and `SecureStorage`
 
-## Important
+## Project Structure
+* **MAUI Blazor Hybrid App:** Cross-platform UI and native platform service registrations
+* **Business Logic Class Library:** Decoupled application logic and service abstractions
+* **Unit Test Project:** Automated tests verifying core business logic
 
-- The **full assignment specifications are posted on Brightspace**.
-- You must follow the Brightspace assignment instructions, requirements, deliverables, and due dates.
-- You must **commit your work to this repository regularly**.
-- You must **not create your own separate Git repository** for this assignment.
-- Your work for this assignment must remain in this repository.
+## Getting Started
 
-## Assignment Summary
+### Prerequisites
+* Visual Studio with the **.NET Multi-platform App UI development** workload
+* Windows 10/11 SDK (for Windows Desktop)
+* Android SDK & Emulator (for Android)
 
-For this assignment, you will build a **cross-platform .NET MAUI Blazor Hybrid App** that runs on:
+### Running the App
+1. Clone the repository:
+   ```bash
+   git clone <repo-url>
+   ```
+2. Open the solution in Visual Studio.
+3. Select **Windows Machine** or an **Android Emulator** as the run target and press **Start**.
 
-- Windows Desktop
-- Android Emulator
-
-The assignment also requires:
-
-- a separate **business logic class library**
-- a separate **unit test project**
-- screenshots and other deliverables as described on Brightspace
-
-## Reminder
-
-This is an **individual assignment**.
-
-Read the full specifications on **Brightspace** before you begin coding.
+### Running Tests
+Open **Test Explorer** in Visual Studio (`Test > Test Explorer`, or `Ctrl+E, T`) and select **Run All Tests** (`Ctrl+R, A`).
