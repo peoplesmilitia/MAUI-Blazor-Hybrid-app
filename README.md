@@ -2,22 +2,67 @@
 
 A cross-platform desktop and mobile application built with .NET MAUI Blazor Hybrid, featuring a decoupled business logic class library, unit tests, and native device API integration via dependency injection.
 
+## Screenshots
+
+### Home Page
+Overview screen providing navigation to device diagnostics, battery monitoring, and settings.
+
+<p align="center">
+  <img src="Screenshots/Screenshot%20of%20home%20page.png" alt="DeviceCompanion Home Page" width="800" />
+</p>
+
+### Device Info Page
+Displays native hardware and platform details retrieved via .NET MAUI `DeviceInfo` APIs and dependency injection.
+
+<p align="center">
+  <img src="Screenshots/Screenshot%20of%20device%20info%20page.png" alt="DeviceCompanion Device Info Page" width="800" />
+</p>
+
+### Battery Page
+Shows current battery level, charging state, and power source status.
+
+<p align="center">
+  <img src="Screenshots/Screenshot%20of%20battery%20page.png" alt="DeviceCompanion Battery Page" width="800" />
+</p>
+
+### Settings Page
+Configure application preferences and display options using `Preferences`, `Application.UserAppTheme`, and `SecureStorage`.
+
+<p align="center">
+  <img src="Screenshots/Screenshot%20of%20settings%20page.png" alt="DeviceCompanion Settings Page" width="800" />
+</p>
+
+### Unit Tests
+All 4 automated unit tests passing.
+
+<p align="center">
+  <img src="Screenshots/Screenshot%20of%204%20tests%20passing.png" alt="4 Passing Unit Tests" width="800" />
+</p>
+
+### Project Structure
+Solution layout organizing shared Blazor components, services, and platform-specific code.
+
+<p align="center">
+  <img src="Screenshots/Screenshot%20of%20file%20structure.png" alt="Project File Structure" width="800" />
+</p>
+
 ## Overview
-* **Target Platforms:** Windows Desktop & Android Emulator
-* **Architecture:** .NET MAUI Blazor Hybrid UI backed by a separate business logic class library and unit test project
-* **Native APIs:** `DeviceInfo`, `Battery`, `Preferences`, `Application.UserAppTheme`, and `SecureStorage`
+- **Target Platforms:** Windows Desktop & Android Emulator
+- **Architecture:** .NET MAUI Blazor Hybrid UI backed by a separate business logic class library and unit test project
+- **Native APIs:** `DeviceInfo`, `Battery`, `Preferences`, `Application.UserAppTheme`, and `SecureStorage`
 
 ## Project Structure
-* **MAUI Blazor Hybrid App:** Cross-platform UI and native platform service registrations
-* **Business Logic Class Library:** Decoupled application logic and service abstractions
-* **Unit Test Project:** Automated tests verifying core business logic
+- **MAUI Blazor Hybrid App:** Cross-platform UI and native platform service registrations
+- **Business Logic Class Library:** Decoupled application logic and service abstractions
+- **Unit Test Project:** Automated tests verifying core business logic
+- **`Screenshots/`:** App preview images, test results, and solution structure used in this README
 
 ## Getting Started
 
 ### Prerequisites
-* Visual Studio with the **.NET Multi-platform App UI development** workload
-* Windows 10/11 SDK (for Windows Desktop)
-* Android SDK & Emulator (for Android)
+- Visual Studio with the **.NET Multi-platform App UI development** workload
+- Windows 10/11 SDK (for Windows Desktop)
+- Android SDK & Emulator (for Android)
 
 ### Running the App
 1. Clone the repository:
