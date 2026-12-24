@@ -32,18 +32,11 @@ Configure application preferences and display options using `Preferences`, `Appl
   <img src="Screenshots/Screenshot%20of%20settings%20page.png" alt="DeviceCompanion Settings Page" width="800" />
 </p>
 
-### Unit Tests
-All 4 automated unit tests passing.
+### Login
+Authenticate to access protected device diagnostics and saved preferences.
 
 <p align="center">
-  <img src="Screenshots/Screenshot%20of%204%20tests%20passing.png" alt="4 Passing Unit Tests" width="800" />
-</p>
-
-### Project Structure
-Solution layout organizing shared Blazor components, services, and platform-specific code.
-
-<p align="center">
-  <img src="Screenshots/Screenshot%20of%20file%20structure.png" alt="Project File Structure" width="800" />
+  <img src="Screenshots/login.png" alt="DeviceCompanion Login Page" width="800" />
 </p>
 
 ## Overview
