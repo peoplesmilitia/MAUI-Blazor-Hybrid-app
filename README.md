@@ -2,6 +2,12 @@
 
 A cross-platform desktop and mobile application built with .NET MAUI Blazor Hybrid, featuring a decoupled business logic class library, unit tests, and native device API integration via dependency injection.
 
+## Demo
+
+<p align="center">
+  <img src="Screenshots/Maui-blazor.gif" alt="DeviceCompanion Demo" width="800" />
+</p>
+
 ## Screenshots
 
 ### Home Page
@@ -48,7 +54,7 @@ Authenticate to access protected device diagnostics and saved preferences.
 - **MAUI Blazor Hybrid App:** Cross-platform UI and native platform service registrations
 - **Business Logic Class Library:** Decoupled application logic and service abstractions
 - **Unit Test Project:** Automated tests verifying core business logic
-- **`Screenshots/`:** App preview images, test results, and solution structure used in this README
+- **`Screenshots/`:** App preview images, demo GIF, test results, and solution structure used in this README
 
 ## Getting Started
 
@@ -60,7 +66,7 @@ Authenticate to access protected device diagnostics and saved preferences.
 ### Running the App
 1. Clone the repository:
    ```bash
-   git clone <repo-url>
+   git clone [https://github.com/peoplesmilitia/MAUI-Blazor-Hybrid-app.git](https://github.com/peoplesmilitia/MAUI-Blazor-Hybrid-app.git)
    ```
 2. Open the solution in Visual Studio.
 3. Select **Windows Machine** or an **Android Emulator** as the run target and press **Start**.
