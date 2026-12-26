@@ -1,89 +1,120 @@
 ﻿@page "/settings"
+@inject IJSRuntime JS
 @using Microsoft.Maui.Storage
-@inject IJSRuntime JSRuntime
 
-<PageTitle>Settings</PageTitle>
+<div class="page-header">
+    <div>
+        <h1 class="page-title">Settings</h1>
+        <p class="page-subtitle">Manage theme preferences, profile name, and system details.</p>
+    </div>
+    <a class="action-link" href="">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="19" y1="12" x2="5" y2="12" />
+            <polyline points="12 19 5 12 12 5" />
+        </svg>
+        <span>Back to Dashboard</span>
+    </a>
+</div>
 
-<div class="container mt-5">
-    <div class="row justify-content-center">
-        <div class="col-md-6">
-            <div class="card shadow">
-                <div class="card-header bg-primary text-white">
-                    <h4 class="mb-0"><i class="bi bi-gear-fill me-2"></i>Settings</h4>
-                </div>
-                <div class="card-body">
-                    <div class="mb-4">
-                        <label class="form-label fw-bold">App Theme</label>
-                        <div class="form-check form-switch">
-                            <input class="form-check-input" type="checkbox" id="themeSwitch"
-                                   checked="@IsDarkMode"
-                                   @onchange="OnThemeToggled">
-                                <label class="form-check-label" for="themeSwitch">
-                                    @(IsDarkMode ? "Dark Mode Enabled" : "Light Mode Enabled")
-                                </label>
-                            </div>
-                        </div>
+<div class="dashboard-grid">
+    <div class="dash-card">
+        <div class="card-header-row">
+            <h2 class="card-title">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--accent);">
+                    <circle cx="12" cy="12" r="5" />
+                    <line x1="12" y1="1" x2="12" y2="3" />
+                    <line x1="12" y1="21" x2="12" y2="23" />
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+                    <line x1="1" y1="12" x2="3" y2="12" />
+                    <line x1="21" y1="12" x2="23" y2="12" />
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+                </svg>
+                <span>Appearance</span>
+            </h2>
+            <span class="status-pill">@(isDarkMode ? "Dark Mode" : "Light Mode")</span>
+        </div>
 
-                        <hr />
-
-                        <div class="mb-4">
-                            <label class="form-label fw-bold">User Name</label>
-                            <div class="input-group">
-                                <input type="text" class="form-control" @bind="tempName" placeholder="Enter name..." />
-                                <button class="btn btn-success" @onclick="SaveName">Save</button>
-                            </div>
-                        </div>
-
-                        <hr />
-
-                        <div class="bg-body-tertiary p-3 rounded border">
-                            <small class="text-muted d-block">System Information</small>
-                            <span class="fw-bold">Last App Launch:</span>
-                            <p class="mb-0 text-primary">@LastLaunchDate</p>
-                        </div>
-
-                        <div class="mt-4">
-                            <a href="/" class="btn btn-link text-decoration-none p-0">
-                                <i class="bi bi-arrow-left"></i> Back to Home
-                            </a>
-                        </div>
-                    </div>
-                </div>
+        <div class="kv-row">
+            <div>
+                <div style="color: var(--text-primary); font-weight: 500;">App Theme</div>
+                <div style="color: var(--text-dim); font-size: 0.78rem; margin-top: 2px;">Switch between dark telemetry and light mode</div>
             </div>
+            <button type="button" class="meta-chip" style="cursor: pointer; border-color: var(--accent-border); color: var(--accent);" @onclick="ToggleTheme">
+                @(isDarkMode ? "Switch to Light" : "Switch to Dark")
+            </button>
+        </div>
+
+        <div class="form-group">
+            <label class="form-label" for="usernameInput">Display Name</label>
+            <div style="display: flex; gap: 0.65rem;">
+                <input id="usernameInput" class="dark-input" @bind="userName" placeholder="Enter your name" />
+                <button type="button" class="btn-accent" style="width: auto; padding: 0.65rem 1.25rem;" @onclick="SaveUserName">Save</button>
+            </div>
+            @if (!string.IsNullOrEmpty(saveMessage))
+            {
+                <div style="font-size: 0.78rem; color: var(--accent); margin-top: 0.25rem;">@saveMessage</div>
+            }
         </div>
     </div>
 
+    <div class="dash-card">
+        <div class="card-header-row">
+            <h2 class="card-title">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--accent);">
+                    <circle cx="12" cy="12" r="10" />
+                    <line x1="12" y1="16" x2="12" y2="12" />
+                    <line x1="12" y1="8" x2="12.01" y2="8" />
+                </svg>
+                <span>System Information</span>
+            </h2>
+            <span class="meta-chip">Preferences</span>
+        </div>
+
+        <div class="kv-list">
+            <div class="kv-row">
+                <span class="kv-key">Last App Launch</span>
+                <span class="kv-val accent">@lastLaunch</span>
+            </div>
+            <div class="kv-row">
+                <span class="kv-key">Active Profile</span>
+                <span class="kv-val">@userName</span>
+            </div>
+            <div class="kv-row">
+                <span class="kv-key">Theme Key</span>
+                <span class="kv-val">@(isDarkMode ? "dark" : "light")</span>
+            </div>
+        </div>
+    </div>
+</div>
+
 @code {
-    private string? tempName;
-    private bool IsDarkMode;
-    private string LastLaunchDate = "Never";
+    private bool isDarkMode = true;
+    private string userName = "Guest";
+    private string lastLaunch = "N/A";
+    private string saveMessage = "";
 
     protected override void OnInitialized()
     {
-        tempName = Preferences.Default.Get("UserName", "");
-        IsDarkMode = Preferences.Default.Get("IsDarkMode", false);
-        LastLaunchDate = Preferences.Default.Get("LastLaunch", "First Time!");
+        isDarkMode = Preferences.Default.Get("isDarkMode", true);
+        userName = Preferences.Default.Get("userName", "Guest");
+        lastLaunch = Preferences.Default.Get("lastLaunch", DateTime.Now.ToString("MMM dd, yyyy - hh:mm tt"));
     }
 
-    private async Task OnThemeToggled(ChangeEventArgs e)
+    private async Task ToggleTheme()
     {
-        IsDarkMode = (bool)e.Value!;
-
-        Preferences.Default.Set("IsDarkMode", IsDarkMode);
-
-        if (Application.Current != null)
-        {
-            Application.Current.UserAppTheme = IsDarkMode ? AppTheme.Dark : AppTheme.Light;
-
-            await JSRuntime.InvokeVoidAsync("setTheme", IsDarkMode);
-        }
+        isDarkMode = !isDarkMode;
+        Preferences.Default.Set("isDarkMode", isDarkMode);
+        await JS.InvokeVoidAsync("setTheme", isDarkMode);
     }
 
-    private void SaveName()
+    private void SaveUserName()
     {
-        if (!string.IsNullOrWhiteSpace(tempName))
+        if (!string.IsNullOrWhiteSpace(userName))
         {
-            Preferences.Default.Set("UserName", tempName);
+            Preferences.Default.Set("userName", userName.Trim());
+            saveMessage = "Saved to Preferences.";
         }
     }
 }
