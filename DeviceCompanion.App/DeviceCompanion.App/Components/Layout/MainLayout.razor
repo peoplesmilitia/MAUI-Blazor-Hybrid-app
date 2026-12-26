@@ -1,32 +1,76 @@
 ﻿@inherits LayoutComponentBase
 @inject IJSRuntime JSRuntime
+@inject NavigationManager Navigation
 @using Microsoft.Maui.Storage
-
+@using Microsoft.Maui.Devices
+@implements IDisposable
 
 <div class="page">
-    <div class="sidebar">
+    <aside class="sidebar">
         <NavMenu />
-    </div>
+    </aside>
 
     <main>
-        <div class="top-row px-4">
-            <a href="https://learn.microsoft.com/aspnet/core/" target="_blank">About</a>
-        </div>
+        <header class="top-row">
+            <div class="status-pill @(isAuthenticated ? "" : "offline")">
+                <span class="status-dot @(isAuthenticated ? "" : "offline")"></span>
+                <span>@(isAuthenticated ? "Session: SecureStorage Active" : "Session: Guest Mode")</span>
+            </div>
 
-        <article class="content px-4">
+            <div class="top-meta">
+                <div class="meta-chip">
+                    <i class="bi bi-person"></i>
+                    <span>@displayName</span>
+                </div>
+                <div class="meta-chip">
+                    <i class="bi bi-battery-charging" style="color: #10b981;"></i>
+                    <span>@batteryPercent%</span>
+                </div>
+            </div>
+        </header>
+
+        <article class="content">
             @Body
         </article>
     </main>
 </div>
 
 @code {
+    private bool isAuthenticated;
+    private string displayName = "Guest";
+    private int batteryPercent;
+
+    protected override async Task OnInitializedAsync()
+    {
+        Navigation.LocationChanged += OnLocationChanged;
+        await RefreshHeaderStateAsync();
+    }
+
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
         if (firstRender)
         {
-            bool isDark = Preferences.Default.Get("IsDarkMode", false);
-            
+            bool isDark = Preferences.Default.Get("IsDarkMode", true);
             await JSRuntime.InvokeVoidAsync("setTheme", isDark);
         }
+    }
+
+    private async Task RefreshHeaderStateAsync()
+    {
+        var token = await SecureStorage.Default.GetAsync("authToken");
+        isAuthenticated = !string.IsNullOrEmpty(token);
+        displayName = Preferences.Default.Get("UserName", "Guest");
+        batteryPercent = (int)Math.Round(Battery.Default.ChargeLevel * 100);
+    }
+
+    private async void OnLocationChanged(object? sender, LocationChangedEventArgs e)
+    {
+        await RefreshHeaderStateAsync();
+        await InvokeAsync(StateHasChanged);
+    }
+
+    public void Dispose()
+    {
+        Navigation.LocationChanged -= OnLocationChanged;
     }
 }

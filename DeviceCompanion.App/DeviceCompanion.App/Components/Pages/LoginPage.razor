@@ -1,23 +1,39 @@
-﻿
-
-@page "/login"
+﻿@page "/login"
+@using Microsoft.Maui.Storage
 @inject NavigationManager Navigation
 
-<h3>Login</h3>
+<PageTitle>Login • DeviceCompanion</PageTitle>
 
-@if (string.IsNullOrEmpty(errorMessage) == false)
-{
-    <p style="color:red">@errorMessage</p>
-}
+<div class="login-shell">
+    <div class="login-card">
+        <div class="auth-hero">
+            <div class="shield-box">
+                <i class="bi bi-shield-lock"></i>
+            </div>
+            <div>
+                <h1 style="font-size: 1.3rem; font-weight: 700; margin: 0; color: #f4f4f5;">DeviceCompanion</h1>
+                <p style="font-size: 0.82rem; color: #a1a1aa; margin: 0.2rem 0 0;">Authenticate to initialize SecureStorage</p>
+            </div>
+        </div>
 
+        @if (!string.IsNullOrEmpty(errorMessage))
+        {
+            <div class="alert-error">@errorMessage</div>
+        }
 
-<label>Username:</label>
-<input @bind="username" />
+        <div class="form-group">
+            <label class="form-label">Username</label>
+            <input class="dark-input" @bind="username" placeholder="user2301" />
+        </div>
 
-<label>Password:</label>
-<input type="password" @bind="password" />
+        <div class="form-group">
+            <label class="form-label">Password</label>
+            <input type="password" class="dark-input" @bind="password" placeholder="••••••••" />
+        </div>
 
-<button @onclick="HandleLogin">Login</button>
+        <button type="button" class="btn-accent" @onclick="HandleLogin">Sign In</button>
+    </div>
+</div>
 
 @code {
     private string username = "";

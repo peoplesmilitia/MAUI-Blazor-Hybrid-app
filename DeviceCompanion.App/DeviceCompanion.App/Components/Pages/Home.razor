@@ -1,57 +1,183 @@
 ﻿@page "/"
 @using Microsoft.Maui.Storage
+@using Microsoft.Maui.Devices
 @inject NavigationManager NavManager
 
-<PageTitle>Home</PageTitle>
+<PageTitle>Dashboard • DeviceCompanion</PageTitle>
 
-<div class="container text-center mt-5">
-    <i class="bi bi-house-door-fill display-1 text-primary"></i>
-    
-    <h1 class="mt-3">Welcome, @DisplayName!</h1>
-    <p class="lead text-secondary">Your personal Device Companion for tracking health and battery stats.</p>
-
-    <hr class="my-4" />
-
-    <div class="row g-3 justify-content-center">
-        <div class="col-md-4">
-            <a href="battery" class="btn btn-outline-primary w-100 p-4 shadow-sm">
-                <i class="bi bi-battery-charging d-block fs-1 mb-2"></i> Battery Status
-            </a>
-        </div>
-        <div class="col-md-4">
-            <a href="deviceinfo" class="btn btn-outline-success w-100 p-4 shadow-sm">
-                <i class="bi bi-info-circle d-block fs-1 mb-2"></i> Device Info
-            </a>
-        </div>
-        
-        <div class="col-md-4">
-            <a href="settings" class="btn btn-outline-secondary w-100 p-4 shadow-sm">
-                <i class="bi bi-gear-fill d-block fs-1 mb-2"></i> Settings
-            </a>
-        </div>
+<div class="page-header">
+    <div>
+        <h1 class="page-title">Device Analytics &amp; Native APIs</h1>
+        <p class="page-subtitle">Welcome back, @DisplayName. Live telemetry and encrypted session status.</p>
     </div>
+    <a href="settings" class="meta-chip" style="text-decoration: none;">
+        <i class="bi bi-sliders"></i>
+        <span>Preferences</span>
+    </a>
+</div>
+
+<div class="dashboard-grid">
+    <section class="dash-card">
+        <div class="card-header-row">
+            <h2 class="card-title"><i class="bi bi-shield-check"></i> SecureStorage Auth</h2>
+            <span class="status-pill @(hasToken ? "" : "offline")">
+                <span class="status-dot @(hasToken ? "" : "offline")"></span>
+                @(hasToken ? "Verified" : "Signed Out")
+            </span>
+        </div>
+
+        <div class="auth-hero">
+            <div class="shield-box @(hasToken ? "" : "locked")">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                    @if (hasToken)
+                    {
+                        <polyline points="9 12 11 14 15 10" />
+                    }
+                </svg>
+            </div>
+            <div>
+                <div style="font-size: 1.05rem; font-weight: 600; color: #f4f4f5;">
+                    @(hasToken ? "Auth Token Active" : "No Active Token")
+                </div>
+                <div style="font-size: 0.8rem; color: #a1a1aa; margin-top: 2px;">
+                    @(hasToken ? "Stored via MAUI SecureStorage" : "Sign in to store a session token")
+                </div>
+            </div>
+        </div>
+
+        <div class="kv-list">
+            <div class="kv-row">
+                <span class="kv-key">Token Preview</span>
+                <span class="kv-val accent">@tokenPreview</span>
+            </div>
+            <div class="kv-row">
+                <span class="kv-key">User Profile</span>
+                <span class="kv-val">@DisplayName</span>
+            </div>
+        </div>
+
+        <a href="@(hasToken ? "settings" : "login")" class="action-link">
+            @(hasToken ? "Manage session" : "Go to Login") <i class="bi bi-arrow-right"></i>
+        </a>
+    </section>
+
+    <section class="dash-card">
+        <div class="card-header-row">
+            <h2 class="card-title"><i class="bi bi-cpu"></i> Native Device APIs</h2>
+            <a href="deviceinfo" class="action-link">Details <i class="bi bi-arrow-right"></i></a>
+        </div>
+
+        <div class="kv-list">
+            <div class="kv-row">
+                <span class="kv-key">Platform</span>
+                <span class="kv-val accent">@DeviceInfo.Current.Platform</span>
+            </div>
+            <div class="kv-row">
+                <span class="kv-key">Device Model</span>
+                <span class="kv-val">@DeviceInfo.Current.Model</span>
+            </div>
+            <div class="kv-row">
+                <span class="kv-key">Manufacturer</span>
+                <span class="kv-val">@DeviceInfo.Current.Manufacturer</span>
+            </div>
+            <div class="kv-row">
+                <span class="kv-key">Device Type</span>
+                <span class="kv-val">@DeviceInfo.Current.Idiom</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="dash-card">
+        <div class="card-header-row">
+            <h2 class="card-title"><i class="bi bi-battery-charging"></i> Battery &amp; Power Status</h2>
+            <a href="battery" class="action-link">Monitor <i class="bi bi-arrow-right"></i></a>
+        </div>
+
+        <div class="battery-layout">
+            <div class="ring-wrap">
+                <svg width="112" height="112" viewBox="0 0 112 112" style="transform: rotate(-90deg);">
+                    <circle cx="56" cy="56" r="46" fill="none" stroke="#27272a" stroke-width="10" />
+                    <circle cx="56" cy="56" r="46" fill="none" stroke="#10b981" stroke-width="10"
+                            stroke-linecap="round"
+                            stroke-dasharray="@ringCircumference"
+                            stroke-dashoffset="@ringOffset" />
+                </svg>
+                <div class="ring-text">
+                    <span class="ring-percent">@batteryPercent%</span>
+                    <span class="ring-sub">@batteryState</span>
+                </div>
+            </div>
+
+            <div class="kv-list" style="flex: 1;">
+                <div class="kv-row">
+                    <span class="kv-key">Power Source</span>
+                    <span class="kv-val accent">@powerSource</span>
+                </div>
+                <div class="kv-row">
+                    <span class="kv-key">Charge State</span>
+                    <span class="kv-val">@batteryState</span>
+                </div>
+                <div class="kv-row">
+                    <span class="kv-key">Energy Saver</span>
+                    <span class="kv-val">@Battery.Default.EnergySaverStatus</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="dash-card">
+        <div class="card-header-row">
+            <h2 class="card-title"><i class="bi bi-layers"></i> Platform Overview</h2>
+            <span class="meta-chip">.NET MAUI Hybrid</span>
+        </div>
+
+        <div class="kv-list">
+            <div class="kv-row">
+                <span class="kv-key">OS Version</span>
+                <span class="kv-val">@DeviceInfo.Current.VersionString</span>
+            </div>
+            <div class="kv-row">
+                <span class="kv-key">Device Name</span>
+                <span class="kv-val">@DeviceInfo.Current.Name</span>
+            </div>
+            <div style="padding: 0.35rem 0.2rem;">
+                <div style="display: flex; justify-content: space-between; font-size: 0.78rem; margin-bottom: 0.4rem;">
+                    <span style="color: #a1a1aa;">Battery Capacity</span>
+                    <span style="color: #10b981; font-family: monospace;">@batteryPercent%</span>
+                </div>
+                <div class="progress-track">
+                    <div class="progress-fill" style="width: @(batteryPercent)%;"></div>
+                </div>
+            </div>
+        </div>
+    </section>
 </div>
 
 @code {
-    private string DisplayName { get; set; } = "Guest";
+    private string DisplayName = "Guest";
+    private bool hasToken;
+    private string tokenPreview = "None";
+    private int batteryPercent;
+    private string batteryState = "Unknown";
+    private string powerSource = "Unknown";
+    private readonly double ringCircumference = 2 * Math.PI * 46;
+    private double ringOffset;
 
-    protected override void OnInitialized()
+    protected override async Task OnInitializedAsync()
     {
         DisplayName = Preferences.Default.Get("UserName", "Guest");
-    }
 
-    private async Task OnSettingsClicked()
-    {
-        await Shell.Current.GoToAsync("SettingsPage");
-    }
+        var token = await SecureStorage.Default.GetAsync("authToken");
+        hasToken = !string.IsNullOrEmpty(token);
+        tokenPreview = hasToken && token!.Length >= 8
+            ? $"{token.Substring(0, 8)}••••"
+            : (hasToken ? "Active" : "None");
 
-    protected override async Task OnAfterRenderAsync(bool firstRender)
-    {
-        var currentName = Preferences.Default.Get("UserName", "Guest");
-        if (DisplayName != currentName)
-        {
-            DisplayName = currentName;
-            StateHasChanged(); 
-        }
+        double level = Battery.Default.ChargeLevel;
+        batteryPercent = level >= 0 ? (int)Math.Round(level * 100) : 0;
+        batteryState = Battery.Default.State.ToString();
+        powerSource = Battery.Default.PowerSource.ToString();
+        ringOffset = ringCircumference * (1 - (batteryPercent / 100.0));
     }
 }

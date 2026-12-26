@@ -1,34 +1,53 @@
 ﻿@page "/deviceinfo"
 @using Microsoft.Maui.Devices
 
-<style>
-    [data-bs-theme='dark'] .card {
-        background-color: #2b2f33 !important;
-        color: #f8f9fa !important;
-        border: 1px solid #495057;
-    }
+<PageTitle>Device Information • DeviceCompanion</PageTitle>
 
-    [data-bs-theme='dark'] .text-muted {
-        color: #adb5bd !important;
-    }
-
-    [data-bs-theme='dark'] strong,
-    [data-bs-theme='dark'] span {
-        color: #e9ecef !important;
-    }
-</style>
-
-<PageTitle>Device Information</PageTitle>
-
-<h1>Device Information</h1>
-
-<div class="card p-3 shadow-sm border-0 bg-light">
-    <p><strong>Model:</strong> @DeviceInfo.Current.Model</p>
-    <p><strong>Manufacturer:</strong> @DeviceInfo.Current.Manufacturer</p>
-    <p><strong>OS Version:</strong> @DeviceInfo.Current.VersionString</p>
-    <p><strong>Device Type:</strong> @DeviceInfo.Current.Idiom</p>
-    <p><strong>Platform:</strong> @DeviceInfo.Current.Platform</p>
+<div class="page-header">
+    <div>
+        <h1 class="page-title">Device Information</h1>
+        <p class="page-subtitle">Hardware and operating system details reported by MAUI DeviceInfo.</p>
+    </div>
+    <span class="status-pill">
+        <span class="status-dot"></span>
+        @DeviceInfo.Current.Platform
+    </span>
 </div>
 
-@code {
-}
+<div class="dashboard-grid">
+    <section class="dash-card">
+        <h2 class="card-title"><i class="bi bi-hdd"></i> Hardware Specs</h2>
+        <div class="kv-list">
+            <div class="kv-row">
+                <span class="kv-key">Model</span>
+                <span class="kv-val">@DeviceInfo.Current.Model</span>
+            </div>
+            <div class="kv-row">
+                <span class="kv-key">Manufacturer</span>
+                <span class="kv-val">@DeviceInfo.Current.Manufacturer</span>
+            </div>
+            <div class="kv-row">
+                <span class="kv-key">Device Name</span>
+                <span class="kv-val">@DeviceInfo.Current.Name</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="dash-card">
+        <h2 class="card-title"><i class="bi bi-terminal"></i> Software &amp; Platform</h2>
+        <div class="kv-list">
+            <div class="kv-row">
+                <span class="kv-key">OS Version</span>
+                <span class="kv-val accent">@DeviceInfo.Current.VersionString</span>
+            </div>
+            <div class="kv-row">
+                <span class="kv-key">Device Type</span>
+                <span class="kv-val">@DeviceInfo.Current.Idiom</span>
+            </div>
+            <div class="kv-row">
+                <span class="kv-key">Platform</span>
+                <span class="kv-val">@DeviceInfo.Current.Platform</span>
+            </div>
+        </div>
+    </section>
+</div>
