@@ -11,7 +11,7 @@ A cross-platform desktop and mobile application built with .NET MAUI Blazor Hybr
 ## Screenshots
 
 ### Home Page
-Overview screen providing navigation to device diagnostics, battery monitoring, and settings.
+Overview dashboard displaying live session status, native device telemetry, battery charge ring, and quick navigation.
 
 <p align="center">
   <img src="Screenshots/Screenshot%20of%20home%20page.png" alt="DeviceCompanion Home Page" width="800" />
@@ -25,21 +25,21 @@ Displays native hardware and platform details retrieved via .NET MAUI `DeviceInf
 </p>
 
 ### Battery Page
-Shows current battery level, charging state, and power source status.
+Shows current battery level with a circular charge ring, charging state, power source, and energy saver status.
 
 <p align="center">
   <img src="Screenshots/Screenshot%20of%20battery%20page.png" alt="DeviceCompanion Battery Page" width="800" />
 </p>
 
 ### Settings Page
-Configure application preferences and display options using `Preferences`, `Application.UserAppTheme`, and `SecureStorage`.
+Configure dark/light theme preferences, display name, and saved launch details using `Preferences` and CSS variable theming.
 
 <p align="center">
   <img src="Screenshots/Screenshot%20of%20settings%20page.png" alt="DeviceCompanion Settings Page" width="800" />
 </p>
 
 ### Login
-Authenticate to access protected device diagnostics and saved preferences.
+Authenticate with `SecureStorage` to access protected device diagnostics and session status.
 
 <p align="center">
   <img src="Screenshots/login.png" alt="DeviceCompanion Login Page" width="800" />
@@ -48,7 +48,7 @@ Authenticate to access protected device diagnostics and saved preferences.
 ## Overview
 - **Target Platforms:** Windows Desktop & Android Emulator
 - **Architecture:** .NET MAUI Blazor Hybrid UI backed by a separate business logic class library and unit test project
-- **Native APIs:** `DeviceInfo`, `Battery`, `Preferences`, `Application.UserAppTheme`, and `SecureStorage`
+- **Native APIs:** `DeviceInfo`, `Battery`, `Preferences`, and `SecureStorage`
 
 ## Project Structure
 - **MAUI Blazor Hybrid App:** Cross-platform UI and native platform service registrations
